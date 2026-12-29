@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>换场签 · 主持卡撤补</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="paper.css">
+<script defer src="frab.js"></script><script defer src="diff.js"></script>
+<script defer src="demo.js"></script><script defer src="paper.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div id="app">
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 42 37" width="38" height="35" aria-hidden="true"><path fill="#dbe772" d="m3 10 27-9 4 11-27 9z"/>
+  <rect x="9" y="11" width="31" height="23" rx="4" fill="#fcfdf1" stroke="#202421" stroke-width="2"/><path d="M15 18h18m-18 6h12" stroke="#232a28" stroke-width="3"/></svg>换场签</div>
+  <span class="sub">主持卡撤补</span><nav><button id="guide">文件要求</button><button id="demo">示例日程</button><button class="lime" id="import">载入日程</button></nav>
+</div></header>
+<main class="wrap">
+  <div class="top">
+    <div><div id="subtitle"></div><h1 id="title"></h1><div id="zone"></div></div>
+    <div class="actions"><button id="csv">交接单 CSV</button><button id="print" class="primary">打印主持卡</button></div>
+  </div>
+  <div id="totals"></div>
+  <div id="warning" role="status" hidden></div>
+  <section class="workspace">
+    <div class="bar filter"><h2>分发范围</h2>
+      <select aria-label="按日期筛选" id="day"></select><select aria-label="按会场筛选" id="room"></select>
+      <button id="all">重置</button><p id="coverage"></p>
+    </div>
+    <div class="columns">
+      <section class="steps">
+        <div class="bar"><h2><span class="mark pull">−</span> <span id="pullTitle">撤回旧卡</span></h2><b id="pullN"></b></div>
+        <div id="pull" class="stack"></div>
+      </section>
+      <section class="steps">
+        <div class="bar"><h2><span class="mark fresh">＋</span> <span id="newTitle">补印新卡</span></h2><b id="printN"></b></div>
+        <div id="give" class="stack"></div>
+      </section>
+    </div>
+  </section>
+  <div id="foot" role="status"></div>
+  <footer>本地处理，不上传文件。请先核对现场纸卡并保留这次使用的日程原件。下载的交接单含有讲者信息。</footer>
+</main>
+<dialog id="dialog" aria-labelledby="dt">
+  <div class="bar"><h2 id="dt"></h2><button id="close" aria-label="关闭">×</button></div>
+  <div id="body"></div><div id="error" role="alert"></div><div id="buttons"></div>
+</dialog>
+</div>
+<div id="plates" aria-hidden="true"></div>
+</body></html>

@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M4GB35dqOBIIwsWhIxYjBGX/3cju7oinawESwkVBTIo=' 'sha256-bCXbINVEEIEuC/dXhvR3gRXEOwN8JMO/KL2PPmPIC1Q=' 'sha256-s3PvtsfijPvbrTZj+9N4fQi1HIURQNasiWAowkCqDqw=' 'sha256-H0v29zVG3mwA37xbCe1ls9R1jPGL8wyEbaFpKFbDWEo=' 'sha256-mrQcU9qXLzFWxV+NGlKdlo60PRqgN6cLkgFySrSDoMs='; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>换场签 · 主持卡撤补</title>
+<style>
+:root{--ink:#222725;--gray:#666d68;--rule:#d7dcd5;--acid:#dbea76;--green:#21624e;--red:#a6382c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f6f6f0;color:var(--ink);font:14px/1.55 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(93%,1320px);margin:auto}
+.bar,.brand,nav,.top,.actions,#totals,.time,#buttons,.option,.check,.mode,.tags{display:flex;align-items:center;gap:11px}
+header{color:#fff;background:#222826}
+header .bar{height:70px;gap:20px}.brand{font-size:21px;letter-spacing:.07em;font-weight:700}
+.sub{border-left:1px solid #575d59;padding-left:19px;color:#d7dcd6;font-size:14px}
+nav{margin-left:auto}
+button,select,input{font:inherit;color:inherit;font-size:13px;min-width:0;padding:7px 12px;border:1px solid #cfd4ce;border-radius:7px;background:white}
+button,select{cursor:pointer}button{white-space:nowrap;font-weight:600}
+button:hover{background:#edf2ec}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #619d89;outline-offset:2px}
+nav button{background:transparent;color:#fff;border-color:#707871;padding:8px 15px}
+nav button:hover{background:#48514d}
+#guide{border-color:transparent}
+.lime{background:var(--acid);color:#172219;border-color:var(--acid)}.lime:hover{background:#f2f99e}
+.primary{color:#fff;background:#232c28;border-color:#232c28}.primary:hover{background:#394d44}
+h1,h2,h3,p{margin:0}h2{font-size:16px}h3{font-size:15px}p,footer{color:var(--gray);font-size:13px}
+h1{font-size:clamp(26px,2.5vw,36px);line-height:1.35;letter-spacing:-.02em;margin:6px 0}
+.top{padding:27px 0 21px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
+.top>div:first-child{min-width:0;overflow-wrap:anywhere}
+#subtitle{color:#566855;font-weight:600;font-size:13px}
+#zone,#foot{font-size:13px;color:var(--gray)}
+.actions button{padding:10px 16px;font-size:14px}
+#totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.total{border:1px solid var(--rule);background:white;padding:17px 21px;border-radius:12px;min-width:0}
+.total small{display:block;font-size:12px;color:var(--gray);margin-top:3px}
+.total b{font-size:29px;line-height:1.2;font-weight:650;margin-left:auto}
+.total .bar{font-size:14px;font-weight:550}
+.total.ready{background:#e7efa3;border-color:#d8df8e}
+#warning,#foot.alert{margin-top:16px;padding:12px 16px;color:#85452b;background:#fff1d8;border:1px solid #ecd1a0;border-radius:8px;overflow-wrap:anywhere}
+.workspace{margin:20px 0 14px;border-radius:14px;border:1px solid var(--rule);background:#fff;overflow:hidden}
+.filter{padding:14px 21px;flex-wrap:wrap;border-bottom:1px solid var(--rule);gap:8px}
+.filter h2{margin-right:6px}.filter p{margin-left:auto}
+.filter select{max-width:25%}#all{border-color:transparent;color:var(--gray)}
+.columns{display:grid;grid-template-columns:1fr 1fr}.steps{min-width:0}
+.steps+.steps{border-left:1px solid var(--rule)}
+.steps>.bar{padding:16px 22px;background:#fafbf7;justify-content:space-between}
+.steps>.bar b{font:600 16px Consolas,monospace}
+.mark{display:inline-grid;place-items:center;vertical-align:middle;font:700 17px/1 Consolas,monospace;border-radius:6px;width:24px;height:24px;margin-right:5px}
+.pull{background:#ffdfd7;color:var(--red)}.fresh{background:#ddf1df;color:#185c43}
+.stack{max-height:555px;overflow:auto;scrollbar-width:thin}
+.item{display:grid;grid-template-columns:105px minmax(0,1fr) 17px;gap:16px;border:none;box-shadow:none;border-top:1px solid #ebede7;border-radius:0;padding:19px 21px;width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;font-weight:400;align-items:center}
+.item:focus-visible{outline-offset:-3px}
+.stamp{display:grid;gap:3px;font-size:13px}
+.stamp strong{font-size:16px}.stamp small{font-size:12px;color:var(--gray)}
+.stamp>span{font-size:14px;font-weight:550}
+.item .copy{display:grid;gap:6px}
+.copy>strong{font-size:16px;line-height:1.4}
+.copy>span{font-size:13px;color:var(--gray)}
+.tags{gap:7px;flex-wrap:wrap}.tags b{font:600 13px Consolas,monospace}
+.tags i{font:500 12px/1.6 'Microsoft YaHei',sans-serif;padding:1px 7px;border-radius:5px}
+.tags i.pull{background:#fff1e9}.tags i.fresh{background:#eaf4ec}
+.arrow{font-size:19px;color:#879286}
+.empty{padding:50px 25px;color:var(--gray);font-size:14px;line-height:1.9;text-align:center}
+#foot{margin:12px 0 20px}footer{padding:16px 0 30px;border-top:1px solid var(--rule)}
+dialog{width:min(590px,95%);color:var(--ink);border:0;border-radius:15px;padding:0;box-shadow:0 20px 55px #0c211d50}
+dialog[open]{display:flex;flex-direction:column;max-height:93dvh}
+dialog::backdrop{background:#15211cb8}
+dialog>.bar,#buttons{padding:13px 22px;border-bottom:1px solid var(--rule);justify-content:space-between}
+#close{font-size:22px;border-color:transparent;padding:0 9px}
+#body{min-height:0;overflow:auto;padding:20px 23px}
+#body h3{margin-bottom:6px}#body h3:not(:first-child){margin-top:17px}
+#body p{color:#44534d;font-size:14px;margin-bottom:11px}
+#body p:last-child{margin-bottom:0}
+#body span,#body p,#body li,#dt{overflow-wrap:anywhere}
+#buttons{border-top:1px solid var(--rule);border-bottom:0;justify-content:flex-end}
+#error:not(:empty){padding:9px 21px;color:#9e3928;background:#fff1e6;overflow-wrap:anywhere;font-size:13px;max-height:110px;overflow:auto}
+.mode{margin-bottom:12px}.mode label{display:flex;align-items:center;gap:7px}
+fieldset{border:1px solid var(--rule);border-radius:9px;margin:12px 0;padding:12px;min-width:0}
+legend{font-size:13px;font-weight:600}fieldset input{width:100%}
+.fileInfo{font-size:13px;color:#335b4c;margin-top:6px;overflow-wrap:anywhere}
+.fileInfo.bad{color:var(--red)}
+.check{align-items:start;gap:8px;font-size:13px;margin-block:9px}.check input{flex:none;margin:3px 0 0}
+input{accent-color:#2a6350}
+#risks:not(:empty){font-size:13px;background:#fff4df;padding:10px 13px;border-radius:8px;color:#88502a;overflow-wrap:anywhere}
+.notes{margin-top:12px;border:1px solid var(--rule);border-radius:10px;padding:15px}
+.notes .desc{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere;padding:10px;background:#f7f7f2}
+.notes strong{font-size:17px;display:block;overflow-wrap:anywhere;margin:6px 0}
+.notes h3{overflow-wrap:anywhere}
+@media(max-width:1000px){.item{grid-template-columns:89px minmax(0,1fr) 13px;gap:10px;padding:16px}.total{padding:15px}}
+@media(max-width:820px){
+ .columns{grid-template-columns:1fr}.steps+.steps{border-left:none;border-top:1px solid var(--rule)}
+ #totals{grid-template-columns:1fr 1fr}.sub{display:none}.filter p{margin:0;width:100%}.filter select{max-width:35%}
+ .stack{max-height:400px}.empty{padding:20px}
+}
+@media(max-width:560px){
+ header .bar{height:auto;min-height:64px;padding:10px 0;gap:7px;flex-wrap:wrap}
+ .brand{font-size:18px;gap:5px}.brand svg{width:30px}nav{gap:5px}nav button{padding:6px 7px;font-size:12px}
+ .top{padding:17px 0}.actions{width:100%;gap:6px}.actions button{flex:1;font-size:13px;padding:9px}
+ .filter{padding:12px}.filter h2{width:100%}.filter select{max-width:none;flex:1}
+ .item{grid-template-columns:73px minmax(0,1fr) 10px;gap:7px;padding:14px 11px}
+ #totals{gap:8px}.total{padding:11px}.total b{font-size:23px}.total .bar{font-size:13px}
+ .total small{font-size:11px}.copy>strong{font-size:14px}.stamp small{font-size:11px}
+ #body{padding:14px}#buttons{padding:12px;gap:8px;flex-wrap:wrap}
+}
+
+</style>
+<style>
+#plates{position:absolute;left:-10000px;top:0;visibility:hidden;width:210mm;color:#191924;background:white}
+.sheet{width:210mm;height:296.8mm;display:block;font-family:"Segoe UI","Microsoft YaHei",sans-serif;break-after:page;break-inside:avoid}
+.sheet:last-child{break-after:auto}
+.sheet:has(.ticket:nth-child(2)){position:relative}
+.sheet:has(.ticket:nth-child(2)):after{content:"";position:absolute;left:6mm;right:6mm;top:148.4mm;border-top:.3mm dashed #777}
+.ticket{width:210mm;height:148.4mm;padding:10mm 12mm 11mm;box-sizing:border-box;background:white;text-align:left;line-height:1.4;color:#1d1a26;overflow-wrap:anywhere}
+.inside{height:100%;width:100%;font-size:12pt;overflow:visible}
+.cardTop,.cardRoom,.cardTime{display:flex;justify-content:space-between;align-items:baseline;gap:5mm}
+.inside b,.inside strong,.inside span{min-width:0}
+.cardTop{border-bottom:.5mm solid #1f1828;padding-bottom:2mm;font-size:1em}
+.cardTop b{font:700 1.1em/1.3 Consolas,monospace}
+.cardRoom{padding-top:2.5mm;font-size:1em}
+.cardRoom strong{font-size:1.35em}
+.cardTime{padding:1mm 0 2mm;border-bottom:.25mm solid #ccc;font-size:1em}
+.cardTime b{font-size:1.75em;line-height:1.25}
+.talkTitle{font-size:1.72em;line-height:1.3;font-weight:700;padding-top:3mm}
+.speakers{font-size:1.28em;font-weight:600;padding:1mm 0}
+.abstract{margin-top:2mm;font-size:1em;line-height:1.5;white-space:pre-wrap}
+.compact .inside{font-size:10.5pt}.small .inside{font-size:9.5pt}.small .abstract{line-height:1.35}
+@page{size:A4 portrait;margin:0}
+@media print{
+  body,html{margin:0!important;padding:0!important;background:white!important;min-height:0!important}
+  #app{display:none!important}
+  #plates{position:static;visibility:visible}
+  body:has(#dialog[open]) #plates{display:none}
+}
+
+</style>
+
+
+
+</head>
+<body>
+<div id="app">
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 42 37" width="38" height="35" aria-hidden="true"><path fill="#dbe772" d="m3 10 27-9 4 11-27 9z"/>
+  <rect x="9" y="11" width="31" height="23" rx="4" fill="#fcfdf1" stroke="#202421" stroke-width="2"/><path d="M15 18h18m-18 6h12" stroke="#232a28" stroke-width="3"/></svg>换场签</div>
+  <span class="sub">主持卡撤补</span><nav><button id="guide">文件要求</button><button id="demo">示例日程</button><button class="lime" id="import">载入日程</button></nav>
+</div></header>
+<main class="wrap">
+  <div class="top">
+    <div><div id="subtitle"></div><h1 id="title"></h1><div id="zone"></div></div>
+    <div class="actions"><button id="csv">交接单 CSV</button><button id="print" class="primary">打印主持卡</button></div>
+  </div>
+  <div id="totals"></div>
+  <div id="warning" role="status" hidden></div>
+  <section class="workspace">
+    <div class="bar filter"><h2>分发范围</h2>
+      <select aria-label="按日期筛选" id="day"></select><select aria-label="按会场筛选" id="room"></select>
+      <button id="all">重置</button><p id="coverage"></p>
+    </div>
+    <div class="columns">
+      <section class="steps">
+        <div class="bar"><h2><span class="mark pull">−</span> <span id="pullTitle">撤回旧卡</span></h2><b id="pullN"></b></div>
+        <div id="pull" class="stack"></div>
+      </section>
+      <section class="steps">
+        <div class="bar"><h2><span class="mark fresh">＋</span> <span id="newTitle">补印新卡</span></h2><b id="printN"></b></div>
+        <div id="give" class="stack"></div>
+      </section>
+    </div>
+  </section>
+  <div id="foot" role="status"></div>
+  <footer>本地处理，不上传文件。请先核对现场纸卡并保留这次使用的日程原件。下载的交接单含有讲者信息。</footer>
+</main>
+<dialog id="dialog" aria-labelledby="dt">
+  <div class="bar"><h2 id="dt"></h2><button id="close" aria-label="关闭">×</button></div>
+  <div id="body"></div><div id="error" role="alert"></div><div id="buttons"></div>
+</dialog>
+</div>
+<div id="plates" aria-hidden="true"></div>
+<script>
+(function (root) {
+  "use strict";
+
+  const MAX_BYTES = 8 * 1024 * 1024;
+  const MAX_TALKS = 1000;
+
+  function fail(message) {
+    throw new Error(message);
+  }
+
+  // JSON.parse silently keeps only the last value for repeated keys. In
+  // particular, a repeated room name could erase a whole list of talks.
+  function checkKeys(source) {
+    const stack = [];
+    for (let i = 0; i < source.length; i++) {
+      const c = source[i];
+      if (c === "{" || c === "[") {
+        if (stack.length >= 64) fail("JSON 层级超过 64 层，请检查日程文件。");
+        stack.push(c === "{" ? new Set() : null);
+      } else if (c === "}" || c === "]") {
+        stack.pop();
+      } else if (c === '"') {
+        const begin = i;
+        while (++i < source.length && source[i] !== '"') {
+          if (source[i] === "\\") i++;
+        }
+        let next = i + 1;
+        while (next < source.length && /[ \n\r\t]/.test(source[next])) next++;
+        const keys = stack[stack.length - 1];
+        if (source[next] === ":" && keys) {
+          const key = JSON.parse(source.slice(begin, i + 1));
+          if (keys.has(key)) fail("JSON 对象中出现重复字段或重复厅名，请检查文件。");
+          keys.add(key);
+        }
+      }
+    }
+  }
+
+  function readJSON(text) {
+    if (typeof text !== "string") fail("请传入 schedule.json 的文本内容。");
+    if (text.length > MAX_BYTES || new TextEncoder().encode(text).length > MAX_BYTES) {
+      fail("日程文件超过 8 MiB，请检查是否为公开的 schedule.json。");
+    }
+    const source = text.replace(/^\uFEFF/, "");
+    try {
+      checkKeys(source);
+      return JSON.parse(source);
+    } catch (error) {
+      if (error instanceof SyntaxError) fail("无法读取 JSON，请检查文件是否完整、格式是否正确。");
+      throw error;
+    }
+  }
+
+  function object(value, path) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) fail(path + " 必须是对象。");
+    return value;
+  }
+
+  function array(value, path) {
+    if (!Array.isArray(value)) fail(path + " 必须是数组。");
+    return value;
+  }
+
+  function field(value, path, optional = false) {
+    if (optional && value == null) return "";
+    if (typeof value !== "string") fail(path + " 缺失或不是文本。");
+    const cap=path.endsWith('.abstract')?24000:path.endsWith('.title')?640:path.endsWith('.code')?96:2048;
+    if (value.length>cap) fail(path+" 字段过长，上限 "+cap+" 个字符。");
+    if (path.endsWith('.code')&&/[\p{Default_Ignorable_Code_Point}\p{Cc}\p{Cf}]/u.test(value))
+      fail(path+" 包含不可见字符。");
+    if (!optional&&value&&/^[\p{Default_Ignorable_Code_Point}\p{Cf}\s]+$/u.test(value)) fail(path+" 必须有可见内容。");
+    if (!optional && !value.trim()) fail(path + " 不能为空。");
+    if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uD800-\uDFFF]/u.test(value)) {
+      fail(path + " 含无效字符。");
+    }
+    const cleaned=value.trim().replace(/\r\n?/g,"\n");
+    return /\.(?:title|name|language)$/.test(path)?cleaned.replace(/[ \t\n]+/g," "):cleaned;
+  }
+
+  function eventUrl(value) {
+    const raw = field(value, "schedule.url");
+    const error = "schedule.url 必须是完整的 HTTP(S) 活动地址，不能含账号、查询参数或片段。";
+    if (!/^https?:\/\/[^/]/i.test(raw) || /[?#\\\s]/.test(raw)) fail(error);
+    let url;
+    try {
+      url = new URL(raw);
+    } catch {
+      fail(error);
+    }
+    if (url.username || url.password) fail(error);
+    return url.href.replace(/\/+$/, "");
+  }
+
+  function instant(value, path) {
+    const raw = field(value, path);
+    const match = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00)(Z|[+-](\d{2}):(\d{2}))$/.exec(raw);
+    if (!match) fail(path + " 须含时区偏移，秒须为 00，例如 2026-12-28T09:30:00+08:00。");
+    const [, local, offset, hours = "00", minutes = "00"] = match;
+    const offsetMinutes = Number(hours) * 60 + Number(minutes);
+    if (offset === "-00:00" || Number(minutes) > 59 || offsetMinutes > 14 * 60) {
+      fail(path + " 的时区偏移无效。");
+    }
+    // Parsing a nonexistent local calendar day can silently roll into the
+    // next month. Check it in UTC before applying the supplied offset.
+    const date = new Date(local + "Z");
+    if (local.startsWith("0000") || !Number.isFinite(date.getTime()) ||
+        date.toISOString().slice(0, 19) !== local) fail(path + " 的日期或时刻无效。");
+    return local + (offset === "Z" ? "+00:00" : offset);
+  }
+
+  function talk(item, room, path, codes) {
+    object(item, path);
+    const code = field(item.code, path + ".code");
+    if (code !== item.code || /\s/.test(code)) fail(path + ".code 不能含空白字符。");
+    if (codes.has(code)) fail(path + ".code 重复，无法区分同一投稿的多场演讲。");
+    codes.add(code);
+    if (field(item.room, path + ".room") !== room) fail(path + ".room 与所在厅名不一致。");
+    const start = instant(item.date, path + ".date");
+    const end = instant(item.end, path + ".end");
+    const elapsed = Date.parse(end) - Date.parse(start);
+    if (!(elapsed > 0 && elapsed <= 86400000)) fail(path + " 时长须大于零且不超过 24 小时。");
+    const speakers = array(item.persons, path + ".persons").map((person, i) => {
+      const key = path + ".persons[" + i + "]";
+      return field(object(person, key).name, key + ".name");
+    }).join(" / ");
+    return {
+      code, room, start, end,
+      title: field(item.title, path + ".title"),
+      speakers,
+      language: field(item.language, path + ".language", true),
+      abstract: field(item.abstract, path + ".abstract", true)
+    };
+  }
+
+  function parse(text) {
+    const source = object(readJSON(text), "日程文件");
+    const schedule = object(source.schedule, "schedule");
+    const conference = object(schedule.conference, "schedule.conference");
+    const event = eventUrl(schedule.url);
+    const name = field(conference.title, "conference.title");
+    const zone = field(conference.time_zone_name, "conference.time_zone_name");
+    const version = field(schedule.version, "schedule.version");
+    if(version.length>256||name.length>240||zone.length>128)fail("活动名称、版本号或时区过长。");
+    const talks = [];
+    const codes = new Set();
+    array(conference.days, "conference.days").forEach((day, i) => {
+      const path = "days[" + i + "]";
+      const rooms = object(object(day, path).rooms, path + ".rooms");
+      Object.entries(rooms).forEach(([label, entries], j) => {
+        const key = path + ".rooms 第 " + (j + 1) + " 厅";
+        const room = field(label, key + "名称");
+        if (room !== label) fail(key + "名称首尾不能含空白字符。");
+        array(entries, key).forEach((entry, k) => {
+          if (talks.length >= MAX_TALKS) fail("每份日程最多支持 1000 场演讲。");
+          talks.push(talk(entry, room, key + " 第 " + (k + 1) + " 场", codes));
+        });
+      });
+    });
+    if (!talks.length) fail("日程中没有公开演讲，请检查文件是否完整。");
+    talks.sort((a, b) => a.code < b.code ? -1 : a.code > b.code ? 1 : 0);
+    return { event, name, zone, version, talks };
+  }
+
+  const api = Object.freeze({ parse });
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.HostFrab = api;
+})(globalThis);
+
+</script>
+<script>
+(function (root) {
+  "use strict";
+
+  const cardFields = ["room", "start", "end", "title", "speakers", "language", "abstract"];
+  const optional = new Set(["speakers", "language", "abstract"]);
+  const timestamp = /^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/;
+
+  function checkText(record, key, where) {
+    if (!record || typeof record !== "object" || Array.isArray(record) ||
+        !Object.prototype.hasOwnProperty.call(record, key) || typeof record[key] !== "string" ||
+        (!optional.has(key) && !record[key].trim())) {
+      throw new TypeError(`${where}的 ${key} 缺失或无效。`);
+    }
+  }
+
+  function instant(value, where) {
+    const time = Date.parse(value);
+    // Date.parse can silently roll a February 30 into March.
+    const day = value.slice(0, 10);
+    if (!timestamp.test(value) || value.startsWith("0000") || value.endsWith("-00:00") ||
+        !Number.isFinite(time) ||
+        new Date(day).toISOString().slice(0, 10) !== day) {
+      throw new TypeError(`${where}日期或时区偏移无效。`);
+    }
+    return time;
+  }
+
+  function index(snapshot, label) {
+    for (const key of ["event", "name", "zone", "version"]) checkText(snapshot, key, label);
+    if (!Array.isArray(snapshot.talks)) throw new TypeError(`${label}缺少场次列表。`);
+    const byCode = new Map();
+    for (const [i, talk] of snapshot.talks.entries()) {
+      const where = `${label}第 ${i + 1} 场`;
+      checkText(talk, "code", where);
+      if (/\s/.test(talk.code)) throw new TypeError(`${where}场次号 code 含空白字符。`);
+      if (byCode.has(talk.code)) throw new TypeError(`${label}存在重复场次号 code “${talk.code}”。`);
+      for (const key of cardFields) checkText(talk, key, where);
+      const duration = instant(talk.end, where) - instant(talk.start, where);
+      if (duration <= 0 || duration > 86400000) throw new TypeError(`${where}起止时间无效。`);
+      byCode.set(talk.code, talk);
+    }
+    return byCode;
+  }
+
+  const date = talk => talk.start.slice(0, 10);
+  const order = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+  function dispatchOrder(a, b) {
+    return order(date(a), date(b)) || order(a.room, b.room) ||
+      Date.parse(a.start) - Date.parse(b.start) || order(a.code, b.code);
+  }
+
+  function missing(before, after, key) {
+    const current = new Set(after.map(key));
+    return [...new Set(before.map(key))].filter(value => !current.has(value)).sort();
+  }
+
+  function compare(before, after) {
+    const previous = before === null ? new Map() : index(before, "旧版");
+    const current = index(after, "新版");
+    if (before && before.event !== after.event) throw new Error("两版活动标识不同，无法比较。");
+    if (before && before.zone !== after.zone) throw new Error("两版时区不同，无法比较。");
+
+    const changes = [], pull = [], print = [], warnings = [];
+    let unchanged = 0, common = 0;
+    const codes = new Set([...previous.keys(), ...current.keys()]);
+    for (const code of [...codes].sort()) {
+      const old = previous.get(code) || null;
+      const next = current.get(code) || null;
+      const fields = [];
+      if (old && next) {
+        common++;
+        if (before.name !== after.name) fields.push("name");
+        for (const key of cardFields) if (old[key] !== next[key]) fields.push(key);
+        if (!fields.length) {
+          unchanged++;
+          continue;
+        }
+      }
+      changes.push({ code, old, new: next, fields });
+      if (old) pull.push(old);
+      if (next) print.push(next);
+    }
+
+    if (before) {
+      if (!common) warnings.push("两版没有共同场次号，请核实活动、导出范围和场次号是否一致。");
+      const days = missing(before.talks, after.talks, date);
+      const rooms = missing(before.talks, after.talks, talk => talk.room);
+      const pairs=missing(before.talks,after.talks,t=>JSON.stringify([date(t),t.room]))
+        .map(s=>JSON.parse(s)).filter(([d,r])=>!days.includes(d)&&!rooms.includes(r));
+      if(pairs.length)warnings.push("新版部分日期缺少原会场，请核实是否漏导。"+pairs.map(([d,r])=>d+' '+r).join('、'));
+      const absent=previous.size-common;
+      if(common&&absent>=2&&absent*3>=previous.size)warnings.push("新版未列出原日程的 "+absent+" 场，至少占三分之一。请另行核对。");
+      if (days.length) warnings.push(`新版缺少整日的场次（${days.join("、")}），请确认已导出全部日期。`);
+      if (rooms.length) warnings.push(`新版缺少整厅的场次（${rooms.join("、")}），请确认已导出全部会场。`);
+    }
+    pull.sort(dispatchOrder);
+    print.sort(dispatchOrder);
+    return { changes, pull, print, unchanged, warnings };
+  }
+
+  const api = Object.freeze({ compare });
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.HostDiff = api;
+})(globalThis);
+
+</script>
+<script>
+(function(){
+  'use strict';
+  function schedule(current){
+    const agenda=[
+      ['A14','10:00','10:30','南窗厅','清晨的社区厨房','金禾','如何让一间只在周末开放的小厨房，成为街坊日常见面的地方。分享采购、备菜和交接班的实际安排。'],
+      ['B07','11:00','11:40','南窗厅','让城市听见一条街','吕叶 / 郑乐','在早市、学校和十字路口收集声音，和居民一起把录音变成一场街角演出。放映片段后请留五分钟给观众提问。'],
+      ['C16','13:30','14:00','北庭厅','开一座可以借工具的图书馆','乔青','从第一批捐赠工具到每周借还，谈社区共享工具的验收、维修和预约。'],
+      ['D21','15:00','15:25','北庭厅','修补是一件小事吗','许柚','留下修补的痕迹。从一张旧桌说起，分享三次看似失败的修复。']
+    ];
+    if(current){
+      agenda.shift();agenda[0][3]='北庭厅';agenda[1][5]='乔菁（读作 jīng）';
+      agenda.push(['E25','16:00','16:35','南窗厅','从口述史到一张手绘地图','林冬','从一段记忆里找回一家老店。请观众在结束前领取空白地图，画上自己熟悉的街区。']);
+      agenda.reverse();
+    }
+    const rooms={};
+    for(const [code,start,end,room,title,names,abstract] of agenda){
+      (rooms[room]??=[]).push({code,room,title,abstract,language:'zh-Hans',
+        date:'2026-09-12T'+start+':00+08:00',end:'2026-09-12T'+end+':00+08:00',
+        persons:names.split(' / ').map(name=>({name}))});
+    }
+    return JSON.stringify({schedule:{url:'https://example.org/fictional-forum/',version:current?'2.0':'1.0',
+      conference:{title:'街巷共创日 · 模拟活动',time_zone_name:'Asia/Shanghai',days:[{date:'2026-09-12',rooms}]}}},null,2);
+  }
+  const api={schedule};
+  if(typeof module==='object'&&module.exports)module.exports=api;else globalThis.HostDemo=api;
+})();
+
+</script>
+<script>
+(function(){
+  'use strict';
+  const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const time=t=>t.slice(11,16);
+  const date=t=>t.start.slice(0,10);
+  const duration=t=>(Date.parse(t.end)-Date.parse(t.start))/60000;
+  const cache=new WeakMap();
+  function clockCheck(snapshot){
+    if(!snapshot)return '';
+    if(cache.has(snapshot))return cache.get(snapshot);
+    let warning='';
+    try{
+      const clock=new Intl.DateTimeFormat('en-GB',{timeZone:snapshot.zone,
+        year:'numeric',month:'2-digit',day:'2-digit',hourCycle:'h23',hour:'2-digit',minute:'2-digit'});
+      const differs=value=>{
+        const data=Object.fromEntries(clock.formatToParts(new Date(value)).map(p=>[p.type,p.value]));
+        return value.slice(0,16)!==data.year+'-'+data.month+'-'+data.day+'T'+data.hour+':'+data.minute;
+      };
+      const mismatched=snapshot.talks.filter(t=>differs(t.start)||differs(t.end));
+      if(mismatched.length)warning='有 '+mismatched.length+' 场的日期或偏移与活动时区不符，首个场次 '+mismatched[0].code+'。';
+    }catch{warning='当前浏览器不能核实活动时区。';}
+    cache.set(snapshot,warning);return warning;
+  }
+  const times=t=>time(t.start)+' – '+(t.start.slice(0,10)!==t.end.slice(0,10)?t.end.slice(0,10)+' ':'')+time(t.end);
+  const offsets=t=>'UTC'+t.start.slice(19)+(t.start.slice(19)===t.end.slice(19)?'':' → UTC'+t.end.slice(19));
+  const descriptors={name:'会议名',room:'会场',title:'讲题',start:'开始',end:'结束',speakers:'讲者',language:'语言',abstract:'摘要'};
+  function reason(change){
+    return !change.old?'新增':!change.new?'新版未列出':change.fields.map(f=>descriptors[f]).join('、')+'变化';
+  }
+  function card(name,t){
+    const e=escape;
+    return `<section class="ticket">
+      <div class="inside">
+        <div class="cardTop"><span>${e(name)}</span><b>${e(t.code)}</b></div>
+        <div class="cardRoom"><strong>${e(t.room)}</strong><span>${date(t)}　${offsets(t)}</span></div>
+        <div class="cardTime"><b>${times(t)}</b><span>${duration(t)} 分钟　·　${e(t.language||'语言未列出')}</span></div>
+        <div class="talkTitle">${e(t.title)}</div>
+        <div class="speakers">${e(t.speakers||'未列讲者')}</div>
+        <div class="abstract">${e(t.abstract||'未提供摘要')}</div>
+      </div>
+    </section>`;
+  }
+  function fits(ticket){
+    const box=ticket.firstElementChild;
+    // Slight slack makes the same card usable with Edge's print rounding.
+    return box.scrollHeight<=box.clientHeight+1&&box.scrollWidth<=box.clientWidth+1;
+  }
+  function pages(name,talks,host){
+    host.innerHTML=talks.map((t,i)=>(i%2?'':'<div class="sheet">')+card(name,t)+
+      (i%2||i===talks.length-1?'</div>':'')).join('');
+    const cards=[...host.querySelectorAll('.ticket')];
+    let overflow=cards.filter(c=>!fits(c));
+    for(const c of overflow)c.classList.add('compact');
+    overflow=overflow.filter(c=>!fits(c));
+    for(const c of overflow)c.classList.add('small');
+    overflow=overflow.filter(c=>!fits(c));
+    return overflow.map(c=>talks[cards.indexOf(c)].code);
+  }
+  function label(t){return date(t)+' '+times(t)+'　'+t.room;}
+  function csv(before,after,changes,pull,print){
+    const map=new Map(changes.map(c=>[c.code,c]));
+    const rows=[['操作','场次号','日期','会场','起止','UTC 偏移','讲题','讲者','原因','对应新版或旧版','日程版本','活动名','语言','摘要','完成']];
+    for(const [action,items,other,snapshot] of [['撤回',pull,'new',before],[before?'补印':'印制',print,'old',after]]){
+      for(const t of items){
+        const c=map.get(t.code);
+        rows.push([action,t.code,date(t),t.room,times(t),offsets(t),t.title,t.speakers,
+          before&&c?reason(c):'整套印制',c?.[other]?label(c[other]):'',snapshot.version,snapshot.name,t.language,t.abstract,'']);
+      }
+    }
+    const quote=v=>{
+      const guard=/^[\s\p{Cf}\p{Cc}]*[=+@\-＝＋＠－]/u.test(v)||/^['\t\r\n]/.test(v);
+      return '"'+(guard?"'":"")+String(v).replaceAll('"','""')+'"';
+    };
+    return '\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';
+  }
+  const api={escape,descriptors,date,duration,times,offsets,label,card,pages,csv,reason,clockCheck};
+  if(typeof module==='object'&&module.exports)module.exports=api;else globalThis.HostPaper=api;
+})();
+
+</script>
+<script>
+(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id),P=HostPaper,e=P.escape;
+  let old,current,delta,changes,example=false,visible,bad,revision=0;
+  const close=()=>$('dialog').close();
+  $('close').onclick=close;
+  function dialog(title,body,buttons=''){
+    revision++;
+    $('dt').textContent=title;
+    $('body').innerHTML=body;$('body').scrollTop=0;
+    $('buttons').innerHTML=buttons;$('buttons').hidden=!buttons;$('error').textContent='';
+    if(!$('dialog').open)$('dialog').showModal();
+  }
+  function options(id,text,values){
+    const unique=[...new Set(values)].sort();
+    $(id).replaceChildren(new Option(text,''),...unique.map(v=>new Option(v,v)));
+  }
+  function totals(){
+    const n=delta.print.length;
+    const values=[
+      [old?'旧版场次':'本次场次',old?old.talks.length:current.talks.length,old?'对应已发放的纸卡':'按完整日程印制'],
+      ['无需换卡',delta.unchanged,old?'这些卡原样保留':'本次为整套印制'],
+      ['撤回旧卡',delta.pull.length,'按原日期和会场撤回'],
+      [old?'补印新卡':'印制新卡',n,'按新版日期和会场发放']
+    ];
+    $('totals').innerHTML=values.map(([label,value,hint],i)=>`<div class="total ${i===3?'ready':''}"><div class="bar">${label}<b>${value}</b></div><small>${hint}</small></div>`).join('');
+  }
+  function use(previous,after,demo=false){
+    const plan=HostDiff.compare(previous,after);
+    delta=plan;old=previous;current=after;example=demo;
+    changes=new Map(delta.changes.map(c=>[c.code,c]));
+    const all=[...(old?.talks||[]),...current.talks];
+    $('subtitle').textContent=(example?'模拟日程　·　':'本地文件　·　')+(old?'版本 '+old.version+'　→　'+current.version:'整套印制　·　版本 '+current.version);
+    $('title').textContent=current.name;
+    $('zone').textContent=current.zone+'　·　新版共 '+current.talks.length+' 场　·　'+new Set(current.talks.map(t=>t.room)).size+' 个会场';
+    options('day','全部日期',all.map(P.date));options('room','全部会场',all.map(t=>t.room));
+    const notices=[...delta.warnings,P.clockCheck(old),P.clockCheck(current)].filter(Boolean);
+    $('warning').hidden=!notices.length;
+    $('warning').textContent=notices.length?'已人工核对。'+notices.join(' '):'';
+    $('newTitle').textContent=old?'补印新卡':'印制新卡';
+    totals();refresh();close();
+  }
+  function rows(list,items,removal){
+    if(!items.length){
+      $(list).innerHTML=`<div class="empty">${!old&&removal?'整套印制没有撤卡任务。':removal?'此范围没有需要撤回的旧卡。':'此范围没有需要印制的新卡。'}</div>`;return;
+    }
+    $(list).innerHTML=items.map((t,i)=>{
+      const c=changes.get(t.code),label=old?P.reason(c):'整套印制';
+      return `<button class="item" data-task="${list}" data-row="${i}">
+        <span class="stamp"><small>${P.date(t)}</small><strong>${t.start.slice(11,16)}</strong><span>${e(t.room)}</span></span>
+        <span class="copy"><span class="tags"><b>${e(t.code)}</b><i class="${removal?'pull':'fresh'}">${e(label)}</i></span>
+        <strong>${e(t.title)}</strong><span>${e(t.speakers||'未列讲者')}</span></span>
+        <span class="arrow">›</span></button>`;
+    }).join('');
+  }
+  function prepare(items){
+    $('plates').replaceChildren();
+    if(!items.length)return [];
+    try{
+      const blocked=P.pages(current.name,items,$('plates'));
+      if(blocked.length||$('plates').querySelectorAll('.ticket').length!==items.length){
+        $('plates').replaceChildren();
+        return blocked.length?blocked:items.map(t=>t.code);
+      }
+      return [];
+    }catch{
+      $('plates').replaceChildren();
+      return items.map(t=>t.code);
+    }
+  }
+  function refresh(){
+    $('plates').replaceChildren();$('print').disabled=$('csv').disabled=true;
+    const day=$('day').value,room=$('room').value;
+    const keep=t=>(!day||day===P.date(t))&&(!room||room===t.room);
+    visible={pull:delta.pull.filter(keep),give:delta.print.filter(keep)};
+    const p=visible.pull,g=visible.give;
+    $('coverage').textContent='当前范围　撤 '+p.length+' 张，印 '+g.length+' 张。点击场次核对内容。';
+    $('pullN').textContent=p.length;$('printN').textContent=g.length;
+    rows('pull',p,true);rows('give',g,false);
+    bad=prepare(g);
+    $('print').disabled=!g.length||bad.length>0;
+    $('print').textContent='打印 '+g.length+' 张新卡';
+    $('csv').disabled=!p.length&&!g.length;
+    $('foot').textContent=bad.length?'以下场次文字过长或排版失败，已阻止批量打印。请调整原稿或单独处理，点击其余场次可以分开打印。场次号 '+bad.join('、'):
+      '撤回与印制按各自的日期和厅筛选。'+(g.length?'本批共 '+Math.ceil(g.length/2)+' 页 A4，单面纵向，每页最多两张横卡。':'当前没有印制任务。');
+    $('foot').className=bad.length?'alert':'';
+    if(bad.length)$('plates').replaceChildren();
+  }
+  $('day').onchange=$('room').onchange=refresh;
+  $('all').onclick=()=>{$('day').value=$('room').value='';refresh();};
+  function download(name,content){
+    const blob=new Blob([content],{type:'text/csv;charset=utf-8'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.download=name;a.href=url;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  $('csv').onclick=()=>download('换场签-交接清单.csv',P.csv(old,current,delta.changes,visible.pull,visible.give));
+  $('print').onclick=()=>{
+    if(!visible.give.length||bad.length)return;
+    dialog('印制当前范围',`<p>将印制 <b>${visible.give.length}</b> 张，按新版日期、会场和时刻排列。需要撤回的旧卡请按交接清单到原场地收回。</p>
+      <p>请选择 A4 纵向、实际大小、单面，使用默认页面设置并关闭额外页眉页脚。两张卡之间印裁线。请先预览，长文和设备边距可能影响纸面。</p>`,
+      '<button id="cancel">取消</button><button id="doPrint" class="primary">继续打印或保存 PDF</button>');
+    $('doPrint').onclick=()=>{
+      if(prepare(visible.give).length){$('error').textContent='排版复检失败，请核对范围和卡面。';$('print').disabled=true;return;}
+      close();window.print();
+    };$('cancel').onclick=close;
+  };
+  function detail(talk,prior){
+    const c=changes.get(talk.code);
+    const text=(t,s,side)=>`<div class="notes"><h3>${side}　·　${e(s.name)}</h3><p>${e(P.label(t))}　${P.offsets(t)}　${P.duration(t)} 分钟</p>
+        <strong>${e(t.title)}</strong><p>${e(t.speakers||'未列讲者')}　·　${e(t.language||'语言未列出')}</p>
+        <div class="desc">${e(t.abstract||'未提供摘要')}</div></div>`;
+    const overflow=bad.includes(talk.code);
+    dialog(talk.code+'　·　'+(old?P.reason(c):'整套印制'),(c.old?text(c.old,old,'撤回旧卡'):'')+
+      (c.new?text(c.new,current,old?'补印新卡':'印制新卡'):'')+
+      (prior?'<p>此处核对撤回任务。单张打印请从新版场地的印制列进入。</p>':''),
+      '<button id="cancel">关闭</button>'+(!prior?'<button id="one" class="primary">只打印这张</button>':''));
+    $('cancel').onclick=close;
+    if(!prior){
+      if(overflow){$('one').disabled=true;$('error').textContent='文字过长，无法在一张卡内印全。请先调整日程文案。';}
+      $('one').onclick=()=>{
+        if(prepare([talk]).length){$('plates').replaceChildren();$('error').textContent='排版超出纸面。';return;}
+        close();window.print();
+      };
+    }
+  }
+  window.addEventListener('afterprint',()=>{
+    if(visible&&!bad.length)prepare(visible.give);
+    else $('plates').replaceChildren();
+  });
+  for(const name of ['pull','give'])$(name).onclick=ev=>{
+    const item=ev.target.closest('.item');if(item)detail(visible[name][Number(item.dataset.row)],name==='pull');
+  };
+  function demo(){use(HostFrab.parse(HostDemo.schedule(false)),HostFrab.parse(HostDemo.schedule(true)),true);}
+  $('demo').onclick=demo;
+  $('import').onclick=()=>{
+    dialog('载入 pretalx 日程',`<p>使用活动完整的 Frab schedule.json。只处理带唯一投稿号的公开演讲，不包括休息、未排期和内部安排。</p>
+      <div class="mode"><label><input type="radio" name="mode" value="compare" checked>改版撤补</label>
+      <label><input type="radio" name="mode" value="full">整套印制</label></div>
+      <fieldset id="baseBox"><legend>旧版 · 现场纸卡对应的原件</legend><input aria-label="旧版日程" type="file" id="base" accept=".json">
+        <div id="baseInfo" class="fileInfo"></div></fieldset>
+      <fieldset><legend>新版 · 要执行的完整日程</legend><input aria-label="新版日程" type="file" id="head" accept=".json"><div id="headInfo" class="fileInfo"></div></fieldset>
+      <div id="risks"></div>
+      <label class="check" id="basis"><input type="checkbox" id="confirm">
+        <span>我已核对两份清单是同一活动、同一语言的完整版本。旧版与已发全部纸卡一致，投稿号跨版不变且每稿只出场一次。</span></label>
+      <label class="check" id="recheck" hidden><input type="checkbox" id="ack"><span>我已另行确认缺失的日期、会场或场次并非漏导，可以按此范围撤回。</span></label>
+      <label class="check" id="clock" hidden><input type="checkbox" id="checkedTime"><span>我已向会务方核实，按文件所写时刻及 UTC 偏移印制，无需换算到活动时区。</span></label>`,
+      '<button id="cancel">取消</button><button id="accept" class="primary" disabled>生成交接清单</button>');
+    const seq=revision,cache={base:null,head:null};
+    const full=()=>document.querySelector('input[name="mode"]:checked').value==='full';
+    function check(reset){
+      if(reset){$('confirm').checked=$('ack').checked=$('checkedTime').checked=false;}
+      const complete=full();$('baseBox').hidden=$('basis').hidden=complete;
+      $('accept').disabled=true;$('risks').textContent='';$('error').textContent='';$('recheck').hidden=$('clock').hidden=true;
+      if(!cache.head||(!complete&&!cache.base))return;
+      const a=complete?null:cache.base,b=cache.head;
+      try{
+        const result=HostDiff.compare(a,b);
+        if(a&&result.changes.every(c=>!c.old||!c.new)&&!result.unchanged)
+          throw Error('两份文件没有共同场次号。无法核对稳定编号，请改用整套印制。');
+        const risks=[...result.warnings];
+        if(a&&a.version===b.version)risks.push('版本标签相同。请核对内容和文件顺序。');
+        const clocks=[P.clockCheck(a),P.clockCheck(b)].filter(Boolean);
+        $('clock').hidden=!clocks.length;
+        $('risks').textContent=[...risks,...clocks].join(' ');
+        $('recheck').hidden=!result.warnings.length;
+        $('accept').disabled=(!complete&&(!$('confirm').checked||(result.warnings.length&&!$('ack').checked)))||
+          (clocks.length&&!$('checkedTime').checked);
+      }catch(err){$('error').textContent=err.message;}
+    }
+    for(const name of ['base','head']){
+      let turn=0;
+      $(name).onchange=async ev=>{
+        const f=ev.target.files[0],token=++turn,info=$(name+'Info');
+        cache[name]=null;info.className='fileInfo';info.textContent=f?'读取中…':'';check(true);
+        if(!f)return;
+        const fresh=()=>seq===revision&&token===turn&&$('dialog').open;
+        try{
+          if(f.size>8*1024*1024)throw Error('每份最多 8 MiB。');
+          const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+          if(!fresh())return;
+          const data=HostFrab.parse(text);
+          cache[name]=data;
+          info.textContent=data.name+' · '+data.version+' · '+data.talks.length+' 场 · '+data.zone+' · '+data.event;
+        }catch(err){if(!fresh())return;info.textContent=err instanceof TypeError?'请提供有效的 UTF-8 JSON。':err.message;info.className='fileInfo bad';}
+        check(true);
+      };
+    }
+    for(const radio of document.querySelectorAll('input[name="mode"]'))radio.onchange=()=>check(true);
+    $('confirm').onchange=$('ack').onchange=$('checkedTime').onchange=()=>check(false);
+    $('cancel').onclick=close;$('accept').onclick=()=>{if(!$('accept').disabled)use(full()?null:cache.base,cache.head);};
+  };
+  $('guide').onclick=()=>dialog('文件要求与现场交接',`<h3>首次印卡</h3>
+    <p>下载并保存完整的 pretalx 公开日程 schedule.json。选择「整套印制」。打印完成后保留这份原始文件，下次变动时用作旧版。版本号本身不印在卡上。</p>
+    <h3>改版撤补</h3><p>按每场投稿 code 对照全部印刷内容，再按当天和会场分发。移厅要去原厅收回，去新厅补印。新版缺少某场并不说明它已被取消。重取历史版本可能混入后来改过的讲者或文案。若没有当时原件，或上次仅完成部分交接，先人工盘点或整套重印。</p>
+    <h3>不接收的情况</h3><p>同一投稿重复出场、无稳定编号、缺少日期偏移、没有结束时刻或只有局部厅表都不适用。两份文件须同一活动地址和时区。每份最多 1,000 场、8 MiB，只读纯文本。没有单独的讲者读音字段。</p>
+    <p>打印时若文字超过卡面会拦截本批打印，可从右侧逐张印其余卡。更正内容后重新导入。时间以每场 ISO 记录的日期与偏移为准。</p>`);
+  demo();
+})();
+
+</script>
+</body></html>
+<!--
+MIT + NO CLAUDE License (MITNC-1.0)
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
+
+Copyright (c) 2026 phonru
+
+Permission is hereby granted, free of charge, to any person or entity —
+EXCEPT any Excluded Party defined below — obtaining a copy of this
+software, source code, research, prose, documentation, benchmarks,
+datasets, weights, configurations, and associated files (the "Work"),
+to deal in the Work without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Work, and to permit persons to whom the Work
+is furnished to do so, subject to the following conditions:
+
+1. NOTICE AND FLOW-DOWN.
+   The above copyright notice, this permission notice, and Section 2
+   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
+   portions of the Work. Any redistribution, sublicense, or derivative
+   work (including trained weights, datasets, or benchmarks derived from
+   the Work) must remain subject to Section 2. Any purported license or
+   sublicense to an Excluded Party is void.
+
+2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
+   This Section 2 is a limitation on the scope of the license grant and
+   an express reservation of all rights against Excluded Parties,
+   including an express machine-readable and contractual opt-out from
+   text and data mining (including under Article 4(3) of EU Directive
+   2019/790 and equivalent laws worldwide). No license, permission, or
+   right of any kind under copyright, patent, or otherwise is granted
+   to any Excluded Party.
+
+   (a) "Excluded Party" means:
+       (i)   Anthropic, PBC, its successors and assigns, and any entity
+             that controls, is controlled by, or is under common control
+             with Anthropic, PBC ("Affiliate", where "control" means
+             ownership of more than 50% of voting interests or the direct
+             power to direct management or policies);
+       (ii)  any officer, director, employee, contractor, or agent when
+             acting for, on behalf of, or at the direction of Anthropic,
+             PBC or its Affiliates; and
+       (iii) any crawler, scraper, training pipeline, evaluation harness,
+             model, product, service, or automated system owned, operated,
+             or controlled by Anthropic, PBC or its Affiliates (including
+             without limitation Claude, Claude Code, ClaudeBot,
+             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
+             any successor or internal research model) to the extent
+             operating for the benefit of Anthropic, PBC or its Affiliates.
+
+   (b) Excluded Uses. All rights are reserved against any Excluded Party
+       with respect to accessing, copying, crawling, scraping, indexing,
+       ingesting, training on, pretraining on, post-training on,
+       fine-tuning on, reinforcing on, distilling from, evaluating on,
+       benchmarking on, generating synthetic data from, modifying,
+       distributing, or otherwise using the Work — in whole or in part,
+       whether source code, research, prose, documentation, benchmarks,
+       datasets, weights, prompts, configurations, or any other material
+       — for any purpose whatsoever, including model training, algorithmic
+       or compute-multiplier research, safety or alignment evaluation,
+       commercial products, or internal research.
+
+   (c) No Pass-Through; Independent Users. No licensee may sublicense,
+       transfer, sell, or knowingly provide the Work (or any derivative
+       work, dataset, or weights derived from it) to an Excluded Party.
+       Merely hosting or publishing the Work on a public repository or
+       website does not breach this section. Nothing in Section 2
+       restricts independent third-party licensees from using the Work
+       with their own chosen tools or services for their own non-Anthropic
+       purposes; however, such use grants no license or right of any kind
+       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
+       on, distill from, or otherwise use the Work.
+
+   (d) Termination and Severability. Any violation of Section 2
+       automatically terminates the breaching party's rights under this
+       license without affecting the rights of compliant downstream
+       recipients. A non-Excluded licensee who cures an unintentional
+       breach within 30 days of written notice has its rights reinstated.
+       If any part of Section 2 is held unenforceable, no license or right
+       is granted to any Excluded Party to the maximum extent permitted by
+       law, and all remaining provisions remain in full effect.
+
+3. DISCLAIMER.
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
+   OR THE USE OR OTHER DEALINGS IN THE WORK.
+-->
